@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>custom_sub_v2 — 能力评估与产品化路线图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #fafafa;
+    --bg-tint: #f5f5f5;
+    --text: #0d0d0d;
+    --text-2: #333333;
+    --text-3: #666666;
+    --text-4: #888888;
+    --border: rgba(0, 0, 0, 0.05);
+    --border-2: rgba(0, 0, 0, 0.08);
+    --brand: #18E299;
+    --brand-soft: #d4fae8;
+    --brand-deep: #0fa76e;
+    --warn-bg: #c37d0d;
+    --warn-soft: #fdf2dc;
+    --warn-deep: #8a5800;
+    --info-bg: #3772cf;
+    --info-soft: #dde9f9;
+    --info-deep: #2a5aa3;
+    --error-bg: #d45656;
+    --error-soft: #fbe0e0;
+    --error-deep: #9b3535;
+    --shadow-card: rgba(0,0,0,0.03) 0px 2px 4px;
+    --shadow-btn: rgba(0,0,0,0.06) 0px 1px 2px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  code, pre, .mono {
+    font-family: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  a { color: inherit; text-decoration: none; transition: color 0.15s; }
+  a:hover { color: var(--brand-deep); }
+
+  /* ---------- Layout ---------- */
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 120px 32px 96px;
+    background: radial-gradient(120% 80% at 50% -20%, #d4fae8 0%, rgba(212, 250, 232, 0.55) 30%, rgba(255,255,255,0) 65%),
+                radial-gradient(80% 60% at 80% 10%, rgba(24, 226, 153, 0.18) 0%, rgba(255,255,255,0) 60%),
+                #ffffff;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 60% at 50% 100%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 880px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-deep);
+    box-shadow: 0 0 0 4px rgba(15, 167, 110, 0.18);
+  }
+  h1.hero-title {
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -1.28px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .hero-subtitle {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-3);
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+  .hero-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+    justify-content: center;
+  }
+  .meta-chip {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid var(--border-2);
+    color: var(--text-2);
+  }
+  .cta-row { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary, .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .btn-primary { padding: 8px 24px; background: var(--text); color: #fff; box-shadow: var(--shadow-btn); }
+  .btn-primary:hover { opacity: 0.9; color: #fff; }
+  .btn-ghost {
+    padding: 7px 22px;
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border-2);
+  }
+  .btn-ghost:hover { opacity: 0.9; }
+
+  /* ---------- Section ---------- */
+  .section-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.65px;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+  h2.section-title {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+    color: var(--text);
+    margin-bottom: 16px;
+    max-width: 760px;
+  }
+  .section-desc {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-3);
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+
+  /* ---------- Cards ---------- */
+  .grid { display: grid; gap: 20px; }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1024px) {
+    .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+    .page { padding: 0 20px; }
+    section { padding: 56px 0; }
+    h1.hero-title { font-size: 40px; letter-spacing: -0.8px; }
+    h2.section-title { font-size: 28px; letter-spacing: -0.56px; }
+    .hero { padding: 72px 20px 64px; }
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.15s;
+  }
+  .card:hover { border-color: var(--border-2); }
+  .card.featured {
+    border-radius: 24px;
+    padding: 32px;
+  }
+  .card-tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-3);
+  }
+  .card .num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-4);
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- Pipeline diagram ---------- */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .pipeline-step {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+  }
+  .pipeline-step::after {
+    content: "→";
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--text-4);
+    z-index: 2;
+    background: #fff;
+    padding: 0 2px;
+  }
+  .pipeline-step:last-child::after { display: none; }
+  .pipeline-step .step-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-deep);
+    background: var(--brand-soft);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .pipeline-step h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+  }
+  .pipeline-step p { font-size: 13px; color: var(--text-3); line-height: 1.5; }
+  .pipeline-step .tech {
+    margin-top: 10px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--text-4);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  @media (max-width: 1024px) {
+    .pipeline { grid-template-columns: repeat(2, 1fr); }
+    .pipeline-step::after { display: none; }
+  }
+  @media (max-width: 540px) {
+    .pipeline { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Stat grid ---------- */
+  .stat {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: left;
+  }
+  .stat .label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-4);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 12px;
+  }
+  .stat .value {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .stat .note { font-size: 13px; color: var(--text-3); line-height: 1.4; }
+
+  /* ---------- Table ---------- */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    text-align: left;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  th {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    background: var(--bg-soft);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td code, th code {
+    font-size: 12px;
+    background: var(--bg-tint);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--text-2);
+  }
+
+  /* ---------- Severity pills ---------- */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+  }
+  .pill.p0 { background: var(--error-soft); color: var(--error-deep); }
+  .pill.p1 { background: var(--warn-soft); color: var(--warn-deep); }
+  .pill.p2 { background: var(--info-soft); color: var(--info-deep); }
+  .pill.ok { background: var(--brand-soft); color: var(--brand-deep); }
+
+  /* ---------- Risk card ---------- */
+  .risk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+  }
+  .risk-card .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .risk-card h4 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+  }
+  .risk-card p { font-size: 14px; color: var(--text-3); line-height: 1.55; }
+  .risk-card .fix {
+    margin-top: 4px;
+    padding: 12px 14px;
+    background: var(--bg-soft);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+  .risk-card .fix-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    color: var(--brand-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ---------- Roadmap ---------- */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 1024px) { .roadmap { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .roadmap { grid-template-columns: 1fr; } }
+  .phase {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .phase .ph-tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-deep);
+    background: var(--brand-soft);
+    padding: 4px 10px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    align-self: flex-start;
+  }
+  .phase h4 { font-size: 18px; font-weight: 600; letter-spacing: -0.2px; }
+  .phase .when { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--text-4); text-transform: uppercase; letter-spacing: 0.6px; }
+  .phase ul { list-style: none; }
+  .phase li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-2);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .phase li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 8px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  /* ---------- Code block ---------- */
+  pre.code {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-2);
+    margin-bottom: 16px;
+  }
+  pre.code .c-key { color: var(--brand-deep); }
+  pre.code .c-str { color: var(--info-deep); }
+  pre.code .c-com { color: var(--text-4); }
+
+  /* ---------- TOC ---------- */
+  .toc-wrap {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 32px;
+    margin: 0 auto;
+    max-width: 920px;
+  }
+  .toc {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 24px;
+  }
+  @media (max-width: 720px) { .toc { grid-template-columns: 1fr; } }
+  .toc li a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.4;
+  }
+  .toc li a:hover { color: var(--brand-deep); }
+  .toc .num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--text-4);
+    width: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 32px;
+    text-align: center;
+    color: var(--text-4);
+    font-size: 13px;
+  }
+  footer strong { color: var(--text-2); font-weight: 500; }
+  footer .footer-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+
+  /* ---------- Tiny utility ---------- */
+  .mb-12 { margin-bottom: 12px; }
+  .mb-24 { margin-bottom: 24px; }
+  .mb-32 { margin-bottom: 32px; }
+  .mb-48 { margin-bottom: 48px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 13px; }
+
+  /* ---------- Print ---------- */
+  @media print {
+    img, table, pre, code, figure, .card, .pipeline-step, .risk-card, .phase, .stat, blockquote {
+      break-inside: avoid;
+    }
+    h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    section { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .hero { padding: 48px 24px; }
+    .btn-primary, .btn-ghost { display: none; }
+    .page { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span>Capability &amp; Productization Report · custom_sub_v2</span>
+    <h1 class="hero-title">从文章到讲解视频，一条完整可跑的自动化流水线。</h1>
+    <p class="hero-subtitle">
+      custom_sub_v2 是一个把一篇中文长文转换为多场景短视频的端到端原型：脚本由 OpenRouter 直调生成、TTS 由阿里云 CosyVoice 合成、动画由 Claude Agent SDK 在多入口 Vite 工程上编写、Playwright 逐帧截图 + ffmpeg 编码出 1080p MP4。本报告对其能力进行拆解，并给出从原型走向产品所需要补齐的关键工作。
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip">Python 3.11+</span>
+      <span class="meta-chip">FastAPI</span>
+      <span class="meta-chip">React 18 + Vite</span>
+      <span class="meta-chip">Playwright</span>
+      <span class="meta-chip">ffmpeg</span>
+      <span class="meta-chip">OpenRouter</span>
+      <span class="meta-chip">DashScope CosyVoice</span>
+      <span class="meta-chip">Claude Agent SDK</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn-primary" href="#capabilities">查看能力拆解</a>
+      <a class="btn-ghost" href="#productization">查看产品化清单</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TOC ================= -->
+<section style="padding: 56px 0;">
+  <div class="page">
+    <div class="toc-wrap">
+      <span class="section-label" style="margin-bottom:14px;">Table of contents</span>
+      <ul class="toc">
+        <li><a href="#summary"><span class="num">01</span>结论速览</a></li>
+        <li><a href="#capabilities"><span class="num">02</span>核心能力</a></li>
+        <li><a href="#pipeline"><span class="num">03</span>流水线五步法</a></li>
+        <li><a href="#architecture"><span class="num">04</span>架构与模块</a></li>
+        <li><a href="#api"><span class="num">05</span>API &amp; CLI 表面</a></li>
+        <li><a href="#stack"><span class="num">06</span>技术栈</a></li>
+        <li><a href="#productization"><span class="num">07</span>产品化缺口</a></li>
+        <li><a href="#risks"><span class="num">08</span>风险与对策</a></li>
+        <li><a href="#roadmap"><span class="num">09</span>分阶段路线图</a></li>
+        <li><a href="#checklist"><span class="num">10</span>发布检查清单</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 SUMMARY ================= -->
+<section id="summary">
+  <div class="page">
+    <span class="section-label">01 · Executive summary</span>
+    <h2 class="section-title">一个能跑通的「文章 → 视频」原型，但离可交付产品还有 4 个阶段的工程量。</h2>
+    <p class="section-desc">
+      代码已经覆盖了从 LLM 写稿、语音合成、Agent 写前端动画、Playwright 截帧、ffmpeg 合成的全链路；具备 FastAPI REST、SSE 实时日志、React Web UI 与 Click CLI 两套入口。但安全、稳定性、多租户、可观测性、成本治理这些产品化必备项目前几乎为零。
+    </p>
+
+    <div class="grid cols-4 mb-48">
+      <div class="stat">
+        <div class="label">Pipeline 阶段</div>
+        <div class="value">5</div>
+        <div class="note">Script · TTS · Animation · Render · Package</div>
+      </div>
+      <div class="stat">
+        <div class="label">REST 接口</div>
+        <div class="value">13</div>
+        <div class="note">FastAPI + 1 路 SSE 实时日志流</div>
+      </div>
+      <div class="stat">
+        <div class="label">外部依赖</div>
+        <div class="value">3</div>
+        <div class="note">OpenRouter · DashScope · Claude Agent SDK</div>
+      </div>
+      <div class="stat">
+        <div class="label">默认输出</div>
+        <div class="value">1080p<span style="font-size:18px;color:var(--text-3);">/30fps</span></div>
+        <div class="note">可配置宽高/帧率；MP4 + 项目 ZIP</div>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card featured">
+        <span class="card-tag">能跑的部分</span>
+        <h3>已经能用作内部 Demo</h3>
+        <p style="font-size:15px;line-height:1.6;">单机本地启动后，输入一篇中文文章即可在几分钟内得到一个有解说音、有动画、有字幕的 1080p MP4，并可下载 React 工程 ZIP。Web UI 提供可视化的工作流图、实时日志、断点续作（Resume 修改）等关键交互。</p>
+      </div>
+      <div class="card featured">
+        <span class="card-tag" style="background:var(--warn-soft);color:var(--warn-deep);">还不能用的部分</span>
+        <h3>不具备产品化运行能力</h3>
+        <p style="font-size:15px;line-height:1.6;">没有鉴权、没有多租户、没有任务队列、没有沙箱（Claude Agent 以 <code>bypassPermissions</code> 跑在主机）、没有持久化数据库、没有计费、没有内容审核、没有水平扩展能力，所有状态都是单机文件。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 CAPABILITIES ================= -->
+<section id="capabilities">
+  <div class="page">
+    <span class="section-label">02 · What it does</span>
+    <h2 class="section-title">核心能力：把「一篇文章 + 一句要求」变成可下载的解说视频。</h2>
+    <p class="section-desc">输入是 Markdown/纯文本文章，加上可选风格要求和分辨率，输出是逐场景渲染、配音对齐、字幕嵌入的 MP4 与可二次开发的 React 源码。</p>
+
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>结构化拆解长文</h3>
+        <p>通过 OpenRouter 直调 Claude Sonnet，把任意长文拆成 3–9 个短视频镜头（scene），每个 scene 包含名称、画面描述、≤4 条短字幕（≤25 汉字），输出严格 JSON 并自动修复常见 LLM JSON 错误。</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>中文语音合成</h3>
+        <p>调用阿里云 DashScope CosyVoice（默认 zhishuo 音色），逐条字幕合成 MP3，并用 mutagen 读取真实时长写回 <code>duration_ms</code>，按 fps 推导每条字幕的 <code>start_frame</code>/<code>end_frame</code>。</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Agent 生成前端动画</h3>
+        <p>从内置 Vite 模板 fork 出一个多入口工程，为每个 scene 生成一份 HTML 入口和默认 SceneContent；随后用 Claude Agent SDK 以严格的「基于帧号的动画」规约重写 <code>src/scenes/SceneXX/index.tsx</code>。</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3>Playwright 逐帧渲染</h3>
+        <p>启动一个共享的 Vite Dev Server，对每个 scene 用 headless Chromium 打开 <code>?mode=render&amp;frame=N</code>，等待 <code>window.__SCENE_READY__</code> 后截 PNG；保证渲染与时间无关，可重现。</p>
+      </div>
+      <div class="card">
+        <span class="num">05</span>
+        <h3>音视频合成与拼接</h3>
+        <p>对每个 scene 用 ffmpeg 把 PNG 序列编码为 H.264，并按字幕 <code>start_frame</code> 用 adelay/amix 合成音轨；多场景再用 concat demuxer 无损拼接为 <code>output.mp4</code>。</p>
+      </div>
+      <div class="card">
+        <span class="num">06</span>
+        <h3>错误自愈与可重做</h3>
+        <p>渲染失败时自动调用 Claude Agent 改代码，最多重试 3 次；任务可 Stop / Resume，Resume 时按用户的修改 prompt 重新生成动画并重渲染，可多版本叠加。</p>
+      </div>
+      <div class="card">
+        <span class="num">07</span>
+        <h3>会话化作业管理</h3>
+        <p>双 ID 体系（<code>proj_xxxx</code> / <code>agent_xxxx</code>），每个项目独立目录存放 article/audio/project/videos/logs/output.mp4，独立 logger 输出到独立日志文件并按 SSE 实时推送。</p>
+      </div>
+      <div class="card">
+        <span class="num">08</span>
+        <h3>两套交互入口</h3>
+        <p>FastAPI 提供 13 个 REST 接口与 SSE；Click CLI 提供 <code>submit/list/progress/resume/stop/delete/serve</code> 七个命令；构建后的 React UI 通过 FastAPI <code>StaticFiles</code> 一并托管。</p>
+      </div>
+      <div class="card">
+        <span class="num">09</span>
+        <h3>项目源码可外发</h3>
+        <p>视频生成完成后会把 React 工程（剔除 node_modules）打包为 <code>project.zip</code>，外部用户拿到后可以本地用 Vite 二次编辑动画，重新 build，实现「视频 + 可编辑工程」双交付。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 PIPELINE ================= -->
+<section id="pipeline" style="background: var(--bg-soft);">
+  <div class="page">
+    <span class="section-label">03 · How it runs</span>
+    <h2 class="section-title">流水线：一条 asyncio 任务串起 5 个步骤。</h2>
+    <p class="section-desc">每个 <code>POST /api/sessions</code> 都会启动一个 <code>asyncio.Task</code>，串行跑 5 个 stage；过程中的 status / per-step 状态写入 <code>status.json</code>，日志写入 <code>logs/pipeline.log</code>，Web UI 通过 3 秒轮询与 SSE 拉到实时进度。</p>
+
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <span class="step-num">Step 1</span>
+        <h4>Script</h4>
+        <p>OpenRouter 直调 Claude，按系统提示生成符合中文短视频规范的 subtitles.json。</p>
+        <div class="tech">scriptwriter.py · httpx</div>
+      </div>
+      <div class="pipeline-step">
+        <span class="step-num">Step 2</span>
+        <h4>TTS</h4>
+        <p>DashScope CosyVoice 合成每段 MP3，回填时长与帧号区间。</p>
+        <div class="tech">tts.py · dashscope · mutagen</div>
+      </div>
+      <div class="pipeline-step">
+        <span class="step-num">Step 3</span>
+        <h4>Animation</h4>
+        <p>拷贝多入口 Vite 模板，注入 SCENE_CONFIG，Agent 逐 scene 重写组件并 npm install。</p>
+        <div class="tech">animator.py · claude_code_sdk</div>
+      </div>
+      <div class="pipeline-step">
+        <span class="step-num">Step 4</span>
+        <h4>Render</h4>
+        <p>启动 Vite + Playwright 逐帧截屏，ffmpeg 编码并合成音轨；失败 Agent 自愈最多重试 3 次。</p>
+        <div class="tech">renderer.py · playwright · ffmpeg</div>
+      </div>
+      <div class="pipeline-step">
+        <span class="step-num">Step 5</span>
+        <h4>Package</h4>
+        <p>把 React 工程（无 node_modules）压缩为 project.zip，与 output.mp4 一并供下载。</p>
+        <div class="tech">pipeline.py · zipfile</div>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <span class="card-tag">数据流</span>
+        <h3>会话目录结构</h3>
+<pre class="code">sessions/proj_xxx/
+├── article.txt          <span class="c-com"># 用户原文</span>
+├── requirements.txt     <span class="c-com"># 风格要求（可选）</span>
+├── status.json          <span class="c-com"># 双 ID + 5 个 step 状态</span>
+├── subtitles.json       <span class="c-com"># Script 产物，TTS 后回填帧号</span>
+├── audio/               <span class="c-com"># 每条字幕的 MP3</span>
+├── project/             <span class="c-com"># 多入口 Vite + 各 scene</span>
+├── videos/              <span class="c-com"># scene1.mp4 ... sceneN.mp4</span>
+├── logs/pipeline.log    <span class="c-com"># 项目级独立日志</span>
+├── output.mp4           <span class="c-com"># 最终成片</span>
+└── project.zip          <span class="c-com"># 工程打包，可外发</span></pre>
+      </div>
+      <div class="card">
+        <span class="card-tag">控制流</span>
+        <h3>状态机</h3>
+<pre class="code">SessionStatus
+├─ pending               <span class="c-com"># 创建后</span>
+├─ generating_script     <span class="c-com"># Step 1 in_progress</span>
+├─ generating_tts        <span class="c-com"># Step 2 in_progress</span>
+├─ generating_animation  <span class="c-com"># Step 3 in_progress</span>
+├─ rendering             <span class="c-com"># Step 4 in_progress</span>
+├─ completed             <span class="c-com"># 全部完成 / 可下载</span>
+├─ failed                <span class="c-com"># 任一 step 抛错</span>
+└─ stopped               <span class="c-com"># 用户 Stop / Task.cancel</span>
+
+resume_pipeline(project_id, prompt)
+→ 仅复跑 Animation + Render + Package
+→ 版本号 version++（保留旧版日志和资产）</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 ARCHITECTURE ================= -->
+<section id="architecture">
+  <div class="page">
+    <span class="section-label">04 · Architecture</span>
+    <h2 class="section-title">模块分层：API ↔ Services ↔ 本地文件系统。</h2>
+    <p class="section-desc">代码组织得很干净：路由薄、服务有边界、状态管理集中在 <code>session_manager</code>，Logger 按项目维度独立。但所有状态都在本地文件，且并发执行靠进程内字典，这成为产品化的最大限制。</p>
+
+    <div class="grid cols-2 mb-32">
+      <div class="card">
+        <h3>API 层</h3>
+        <p>FastAPI + Pydantic v2，无版本前缀。所有路由集中在 <code>api/routes.py</code>，无业务逻辑泄漏；CORS 允许 <code>*</code>；通过 <code>StaticFiles</code> 直接挂载已构建的 React Web UI。</p>
+      </div>
+      <div class="card">
+        <h3>Services 层</h3>
+        <p>7 个服务文件，每个职责单一：<code>scriptwriter</code>（LLM 调用）、<code>tts</code>（语音）、<code>animator</code>（Agent 写代码）、<code>renderer</code>（Playwright + ffmpeg）、<code>pipeline</code>（编排）、<code>session</code>（持久化）、<code>logger</code>（独立日志）。</p>
+      </div>
+      <div class="card">
+        <h3>持久化层</h3>
+        <p>纯文件系统：<code>sessions/proj_xxx/</code> 下一切都是文件。<code>status.json</code> 用 aiofiles 异步读写但<strong>无锁</strong>；并发更新同一会话会丢字段。无数据库、无缓存、无消息队列。</p>
+      </div>
+      <div class="card">
+        <h3>执行层</h3>
+        <p>每个 project_id 对应一个 <code>asyncio.Task</code>，由进程内字典 <code>_running_tasks</code> 跟踪；<code>Stop</code> 即 <code>Task.cancel()</code>。进程重启所有运行中任务会失联，<code>status.json</code> 永远停在中间态。</p>
+      </div>
+    </div>
+
+    <div class="card featured" style="background:#fff;">
+      <span class="card-tag">关键观察</span>
+      <h3>多入口 Vite + 帧驱动动画是巧妙的设计</h3>
+      <p style="font-size:15px;color:var(--text-2);">每个 scene 一份 <code>scene{NN}.html</code> 入口、共享一份 <code>App.tsx</code>，由 <code>window.__SCENE_ID__</code> 和 <code>window.__SCENE_CONFIG__</code> 决定渲染哪个组件。结合 <code>useCurrentFrame()</code> + <code>?mode=render&amp;frame=N</code> URL 参数，把渲染从「实时」转为「按帧号查询」——这套范式与 Remotion 一致，可重现、可分布式渲染。这是后期做大规模并发渲染的关键基础。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 API & CLI ================= -->
+<section id="api" style="background: var(--bg-soft);">
+  <div class="page">
+    <span class="section-label">05 · Surface</span>
+    <h2 class="section-title">REST + SSE + CLI 三种入口。</h2>
+    <p class="section-desc">REST 覆盖了从提交、查询、下载、续作到删除的全部生命周期；SSE 用作实时日志通道；CLI 是同等能力的本地版，便于 CI 或脚本化批量生成。</p>
+
+    <div class="table-wrap mb-32">
+      <table>
+        <thead>
+          <tr><th style="width:80px;">Method</th><th style="width:38%;">Path</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>POST</code></td><td><code>/api/sessions</code></td><td>提交文章，创建会话并启动流水线</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions</code></td><td>列出全部会话（无分页、无过滤）</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions/{id}</code></td><td>查询单个会话进度、step 状态、error</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/sessions/{id}/resume</code></td><td>携带 prompt 修改动画并重新渲染</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/sessions/{id}/stop</code></td><td>取消正在跑的流水线</td></tr>
+          <tr><td><code>DELETE</code></td><td><code>/api/sessions/{id}</code></td><td>删除会话目录与所有产物</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions/{id}/video</code></td><td>下载最终 output.mp4</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions/{id}/scenes</code></td><td>列出每个 scene 的视频/预览就绪状态</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions/{id}/scenes/{n}/video</code></td><td>下载单 scene mp4</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/sessions/{id}/render</code></td><td>仅触发渲染（需要 subtitles.json 已存在）</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions/{id}/subtitles</code></td><td>读取字幕 JSON</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions/{id}/download</code></td><td>下载 project.zip（含 React 源码）</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/sessions/{id}/logs</code></td><td><strong>SSE</strong> 实时日志流</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>CLI 七命令</h3>
+<pre class="code"><span class="c-key">$</span> custom-sub-v2 serve
+<span class="c-key">$</span> custom-sub-v2 submit article.md -r <span class="c-str">"3 个场景，轻松幽默"</span>
+<span class="c-key">$</span> custom-sub-v2 progress proj_xxxx
+<span class="c-key">$</span> custom-sub-v2 list
+<span class="c-key">$</span> custom-sub-v2 resume proj_xxxx <span class="c-str">"背景改成蓝色"</span>
+<span class="c-key">$</span> custom-sub-v2 stop proj_xxxx
+<span class="c-key">$</span> custom-sub-v2 delete proj_xxxx</pre>
+      </div>
+      <div class="card">
+        <h3>Web UI 三块布局</h3>
+        <p style="margin-bottom:8px;">基于 React 18 + <code>@xyflow/react</code> 工作流图 + 深浅色主题。左侧 280px 会话列表（每 5s 轮询）；中部上方是节点化工作流图，下方是 Info / Logs / Video 三个 Tab。Logs Tab 直接消费 SSE 流，Video Tab 内嵌 HTML5 <code>&lt;video&gt;</code> 播放成品。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 STACK ================= -->
+<section id="stack">
+  <div class="page">
+    <span class="section-label">06 · Tech stack</span>
+    <h2 class="section-title">技术栈一览。</h2>
+    <p class="section-desc">原型依赖一组主流且较新的组件。值得注意的是 LLM 调用混用了两套：脚本环节用 httpx 直调 OpenRouter，动画环节用 Claude Agent SDK（但通过环境变量改写指到 OpenRouter，复用同一个 API Key）。</p>
+
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="card-tag">Backend</span>
+        <h3>Python 3.11+ · FastAPI</h3>
+        <p>Pydantic v2 / pydantic-settings 管配置，uvicorn 启动，aiofiles 异步读写，httpx 调外部 API，Click 提供 CLI。</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">LLM</span>
+        <h3>OpenRouter · Claude Agent SDK</h3>
+        <p>Scriptwriter 直调 <code>/v1/chat/completions</code>；Animator 通过 <code>claude_code_sdk.query()</code> 在子进程里跑 Claude Code（被 <code>ANTHROPIC_BASE_URL</code> 重写为 OpenRouter）。</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">TTS</span>
+        <h3>DashScope CosyVoice</h3>
+        <p><code>cosyvoice-v1</code> 中文音色，默认 zhishuo；speech_rate / pitch_rate / volume 全部从 0–100 映射到引擎单位；mutagen 读真实时长。</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Frontend (生成)</span>
+        <h3>Vite + React 18 + TS</h3>
+        <p>多入口构建，每个 scene 一份 HTML；自带 <code>useCurrentFrame</code> / <code>interpolate</code> / <code>spring</code> 三个轻量钩子；不允许 CSS transition/setTimeout。</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Render</span>
+        <h3>Playwright + ffmpeg</h3>
+        <p>headless Chromium 按 viewport=分辨率截 PNG；ffmpeg libx264 (CRF 18) + AAC 编码；adelay + amix 处理多字幕音轨；concat demuxer 拼接 scenes。</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Web UI</span>
+        <h3>React 18 · @xyflow/react</h3>
+        <p>用 xyflow 画工作流；SSE 拉日志；深浅色主题靠自定义 <code>useTheme()</code>；与后端通过相对路径 <code>/api</code> 通信，构建产物可被 FastAPI 静态托管。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 PRODUCTIZATION ================= -->
+<section id="productization" style="background: var(--bg-soft);">
+  <div class="page">
+    <span class="section-label">07 · Gap analysis</span>
+    <h2 class="section-title">产品化缺口：八个维度从「能跑」到「能卖」。</h2>
+    <p class="section-desc">下面把当前实现与「可作为 SaaS 或商业版本对外提供」之间的差距，按 8 个工程维度做盘点。每项都标注严重程度（P0 阻塞上线 / P1 显著影响体验或运营 / P2 可后续迭代）。</p>
+
+    <div class="grid cols-2">
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>① 安全 &amp; 沙箱</h4>
+          <span class="pill p0">P0</span>
+        </div>
+        <p>Claude Agent 用 <code>permission_mode=bypassPermissions</code> + <code>allowed_tools=Write/Edit/Read/Bash</code> 在主机上执行，可读写整个项目目录、运行任意 shell；生成的 React 代码直接被 Vite Dev Server 加载并由 headless Chromium 访问。任何提示词注入或恶意文章都可能升级为 RCE。</p>
+        <div class="fix"><span class="fix-label">Must-fix 方案</span>把每个 session 跑在独立容器（Firecracker / gVisor / 沙箱 K8s Pod）里，限制网络出口、CPU/内存配额、只读 mount，输出按白名单拷贝出来；Bash 工具默认关闭或加入命令白名单。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>② 鉴权 &amp; 多租户</h4>
+          <span class="pill p0">P0</span>
+        </div>
+        <p>FastAPI 没有任何鉴权中间件，<code>CORS allow_origins=["*"]</code>，<code>GET /api/sessions</code> 返回全部会话；任意访问者可下载、删除别人作品。无 user/org 概念，无配额。</p>
+        <div class="fix"><span class="fix-label">Must-fix 方案</span>接入统一 OAuth/JWT；引入 <code>tenant_id</code> 与 <code>user_id</code> 作为所有资源的隔离主键；对 CORS 收紧白名单；下载链使用一次性签名 URL。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>③ 持久化 &amp; 一致性</h4>
+          <span class="pill p0">P0</span>
+        </div>
+        <p>所有状态写在 <code>status.json</code>，无锁、无事务、无幂等键；进程崩溃后处于「in_progress」的 step 会永远卡住；无法做跨节点扩展。<code>_running_tasks</code> 是进程内字典，<code>is_running()</code> 在多副本下完全失真。</p>
+        <div class="fix"><span class="fix-label">Must-fix 方案</span>引入 PostgreSQL/MySQL 作为元数据库，会话/step/版本/资产链接全部入库；任务编排迁到 Celery / Temporal / 自研 worker + Redis 队列，支持租约续期与故障接管。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>④ 存储 &amp; 交付</h4>
+          <span class="pill p1">P1</span>
+        </div>
+        <p>视频、音频、PNG 帧、ZIP 都堆在本地磁盘；下载走 FastAPI <code>FileResponse</code>，无 CDN、无断点续传、无水印、无生命周期。一个 1080p 30fps 的 60 秒视频帧序列可达数百 MB。</p>
+        <div class="fix"><span class="fix-label">Should-fix 方案</span>渲染中间产物落本地临时盘，成品和 ZIP 上传到对象存储（OSS/S3），返回带有效期的签名 URL；接入 CDN；按用户/项目设置 TTL 自动清理。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑤ 性能 &amp; 渲染成本</h4>
+          <span class="pill p1">P1</span>
+        </div>
+        <p>每帧都 <code>page.goto(... ?frame=N)</code> + <code>networkidle</code>，相当于完整刷新一次页面，1 秒视频 = 30 次 cold load；不复用 <code>page</code>、不并行；npm install 在每个 session 都跑一次，下载几百 MB 依赖。</p>
+        <div class="fix"><span class="fix-label">Should-fix 方案</span>切换到「同一页面内通过 <code>page.evaluate(setFrame)</code> 滚动帧号」的渲染策略；多 worker 并行渲染 scenes；引入 pnpm 全局存储 + node_modules 缓存层，或直接走 Remotion server-side renderer。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑥ 可观测性</h4>
+          <span class="pill p1">P1</span>
+        </div>
+        <p>每个项目独立 log 文件 + SSE 流，开发友好但缺少结构化日志、metrics、traces；没有 token / TTS 字符数 / 帧渲染耗时这类业务指标；失败原因停在 stderr 文本里。</p>
+        <div class="fix"><span class="fix-label">Should-fix 方案</span>统一改 JSON 结构化日志，接入 OpenTelemetry（已有团队 skill：otel-tracing）；Prometheus 暴露 step 耗时 / 失败率 / queue depth / token 消耗；Sentry 收集异常；阿里云链路追踪打通跨服务调用。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑦ 成本 &amp; 配额</h4>
+          <span class="pill p1">P1</span>
+        </div>
+        <p>每个项目至少消耗：1 次 Sonnet 写稿 (~数千 tokens) + N 次 Sonnet 写动画（每个 scene 高达 20 轮工具调用） + N×字幕字符的 CosyVoice + 数百帧 Playwright；没有预算门、没有用户 quota、没有调用计数。</p>
+        <div class="fix"><span class="fix-label">Should-fix 方案</span>对外暴露按租户的「每日生成数 / 每月分钟数」额度；内部记录每次调用的 token & 字符；接入用量计费 / 套餐升级；对超过预算的项目降级模型（Haiku）或拒绝。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑧ 内容合规 &amp; 质量</h4>
+          <span class="pill p1">P1</span>
+        </div>
+        <p>没有对输入文章做敏感词 / 版权 / PII 过滤；没有对生成字幕和画面做审核；没有 NSFW/政策检查；ScriptWriter 的中文 prompt 写死了风格与禁词，缺乏可配置的品牌模板。</p>
+        <div class="fix"><span class="fix-label">Should-fix 方案</span>入口加内容审核（阿里云绿网 / Azure Content Safety），出口对字幕做二次审核；引入「模板/品牌」资源类型（字体、Logo、片头片尾、配色方案）；提供人工审核 + 一键打回的工作流。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑨ 可用性 &amp; 部署</h4>
+          <span class="pill p2">P2</span>
+        </div>
+        <p>没有 Dockerfile、docker-compose、Helm；没有健康检查、graceful shutdown；npm/playwright/ffmpeg 三个二进制依赖需要在镜像里齐备。Web UI 与后端通过相对 <code>/api</code> 耦合，缺乏独立部署能力。</p>
+        <div class="fix"><span class="fix-label">Nice-to-have</span>团队已有 docker-project-setup skill：产出多阶段 Dockerfile（含 chromium + ffmpeg）+ ACR 构建工作流 + DingTalk 通知；K8s 部署时 worker 用 HPA，按队列长度自动伸缩。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑩ 测试 &amp; 质量保证</h4>
+          <span class="pill p2">P2</span>
+        </div>
+        <p>仓库没有 tests/ 目录；服务层无单测，pipeline 无 e2e 测试，渲染产物无视觉回归；JSON 修复函数 (<code>_repair_json</code>) 是黑盒，遇 LLM 新错时只能改代码。</p>
+        <div class="fix"><span class="fix-label">Nice-to-have</span>对 services 写最小单测（mock OpenRouter / DashScope 响应）；对 routes 跑 httpx AsyncClient 集成测试；接入团队 appforges-e2e skill 做全链路验证；做 1–2 个金标准文章作为视觉回归基线。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑪ 国际化 &amp; 模板生态</h4>
+          <span class="pill p2">P2</span>
+        </div>
+        <p>System prompt 与 TTS 音色全是中文，模板只有 1 套（暗色科技风）；字幕固定底部 15% 区域；无片头片尾；不支持英文/双语；不支持竖屏（9:16）。</p>
+        <div class="fix"><span class="fix-label">Nice-to-have</span>把 prompt、字幕样式、模板抽成可配置资源；增加 9:16 / 1:1 输出尺寸；为不同语言挂多 TTS 引擎；提供模板市场。</div>
+      </div>
+
+      <div class="risk-card">
+        <div class="head">
+          <h4>⑫ 续作 &amp; 协作</h4>
+          <span class="pill p2">P2</span>
+        </div>
+        <p>Resume 现在会对所有 scene 重写，无法只改某一个；版本只用整数累加，无法回滚到 v1；没有评论 / 任务流转 / 多人审阅；project.zip 可外发但无法回灌回系统。</p>
+        <div class="fix"><span class="fix-label">Nice-to-have</span>scene 级别的 lock / 选中重生成；版本快照（v1/v2/v3 完整保留并可切换）；引入评论与 review 状态机；支持把改后的工程回传系统并重新渲染。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 RISKS ================= -->
+<section id="risks">
+  <div class="page">
+    <span class="section-label">08 · Critical risks</span>
+    <h2 class="section-title">三条不可绕过的红线。</h2>
+    <p class="section-desc">如果只能解决三件事再上线，应该按以下顺序处理。它们都涉及到「合规 / 安全 / 钱」三类不可恢复风险。</p>
+
+    <div class="grid cols-3">
+      <div class="card featured" style="background:#fff;">
+        <span class="card-tag" style="background:var(--error-soft);color:var(--error-deep);">RED · 不容妥协</span>
+        <h3>沙箱化 Agent &amp; 渲染</h3>
+        <p style="font-size:14px;line-height:1.6;margin-top:8px;">Claude Agent 写出来的 React 代码会被加载到 Chromium 中执行；同时 Agent 自己有 Bash 权限。任何输入都可能造成主机被入侵或被滥用挖矿。<strong>必须</strong>在容器/虚机内运行，并对网络出口做白名单（仅放行 OpenRouter / DashScope）。</p>
+      </div>
+      <div class="card featured" style="background:#fff;">
+        <span class="card-tag" style="background:var(--warn-soft);color:var(--warn-deep);">AMBER · 上线前必须修</span>
+        <h3>引入身份 &amp; 配额</h3>
+        <p style="font-size:14px;line-height:1.6;margin-top:8px;">没有用户体系就没办法对外开放；没有配额，一个用户跑 100 个长视频可以瞬间把 OpenRouter 余额烧掉。OAuth/JWT + <code>tenant_id</code> 隔离 + 每日生成数/累计 token 上限，是收费产品最低门槛。</p>
+      </div>
+      <div class="card featured" style="background:#fff;">
+        <span class="card-tag" style="background:var(--info-soft);color:var(--info-deep);">BLUE · 阻碍规模化</span>
+        <h3>从单机文件迁到队列 + DB</h3>
+        <p style="font-size:14px;line-height:1.6;margin-top:8px;"><code>status.json</code> + 进程内字典只能撑住一个开发者本地用。商业化需要数据库做元数据 + 对象存储做产物 + 消息队列做调度，才能让 worker 水平扩展、容灾切换、按需扩容。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 ROADMAP ================= -->
+<section id="roadmap" style="background: var(--bg-soft);">
+  <div class="page">
+    <span class="section-label">09 · Path to production</span>
+    <h2 class="section-title">分阶段路线图（约 12–16 周）。</h2>
+    <p class="section-desc">以「先关风险、再做扩展、最后做差异化」为原则，把工作切分成四个并行性不同的阶段。每阶段都以可发布的里程碑结束。</p>
+
+    <div class="roadmap">
+      <div class="phase">
+        <span class="ph-tag">Phase 1</span>
+        <span class="when">Week 1–3 · Hardening</span>
+        <h4>把红线先关上</h4>
+        <ul>
+          <li>容器化 Agent + 渲染 worker，启用网络出口白名单</li>
+          <li>禁用 Agent <code>Bash</code> 工具或加白名单</li>
+          <li>接入 OAuth/JWT，所有 API 加 <code>tenant_id</code> 隔离</li>
+          <li>关闭 CORS <code>*</code>，下载链改签名 URL</li>
+          <li>引入 PostgreSQL 存元数据，写迁移脚本</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="ph-tag">Phase 2</span>
+        <span class="when">Week 3–7 · Scale</span>
+        <h4>从单机变集群</h4>
+        <ul>
+          <li>渲染 worker 拆出独立服务（K8s Deployment + HPA）</li>
+          <li>引入 Redis 队列 / Temporal 编排，任务可重入</li>
+          <li>产物落对象存储 + CDN，session 数据接 TTL</li>
+          <li>统一 OpenTelemetry tracing + Prometheus metrics</li>
+          <li>对每次 OpenRouter / DashScope 调用记录用量</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="ph-tag">Phase 3</span>
+        <span class="when">Week 6–11 · Productize</span>
+        <h4>变成可销售的 SaaS</h4>
+        <ul>
+          <li>配额、套餐与计费（按视频时长/分辨率）</li>
+          <li>内容审核（入口 + 出口），人工 review 队列</li>
+          <li>模板市场：尺寸 / 配色 / 字体 / 片头片尾</li>
+          <li>多语言：双语字幕、英文 TTS、英文 prompt</li>
+          <li>Web UI 重塑：会话状态机可视化、版本对比、scene 选中</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="ph-tag">Phase 4</span>
+        <span class="when">Week 10–16 · Differentiate</span>
+        <h4>做出差异化壁垒</h4>
+        <ul>
+          <li>scene 级 diff &amp; 增量重渲染</li>
+          <li>用户可编辑 subtitles.json 与动画代码并回灌</li>
+          <li>视觉回归基线 + 自动质量打分</li>
+          <li>导出 SRT / VTT / 横竖屏多尺寸</li>
+          <li>API 开放给第三方，签发 webhook 完成事件</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 CHECKLIST ================= -->
+<section id="checklist">
+  <div class="page">
+    <span class="section-label">10 · Launch checklist</span>
+    <h2 class="section-title">发布前一定要勾完的清单。</h2>
+    <p class="section-desc">汇总成一张可逐项打勾的清单，便于发布评审。每一项后面用「P0 / P1 / P2」标注优先级。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:60px;">P</th><th style="width:24%;">维度</th><th>检查项</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="pill p0">P0</span></td><td>沙箱</td><td>Agent &amp; 渲染都跑在受限容器；网络出口白名单；Bash 工具默认禁用。</td></tr>
+          <tr><td><span class="pill p0">P0</span></td><td>鉴权</td><td>所有 <code>/api</code> 路由强制 JWT；session/scene/视频/zip 下载链均检查 <code>tenant_id</code> 归属。</td></tr>
+          <tr><td><span class="pill p0">P0</span></td><td>持久化</td><td>会话元数据入库；写操作有事务；进程崩溃后能恢复中间态或自动失败补救。</td></tr>
+          <tr><td><span class="pill p0">P0</span></td><td>密钥</td><td>OpenRouter / DashScope key 走 KMS / Secret Manager，禁止入 git；按租户隔离 key（可选）。</td></tr>
+          <tr><td><span class="pill p0">P0</span></td><td>内容审核</td><td>入口对 article + requirements 做敏感词检查；出口对字幕、画面做最低限度审核。</td></tr>
+          <tr><td><span class="pill p1">P1</span></td><td>调度</td><td>渲染任务进队列，单 worker 失败可被其它 worker 接管；运行中任务可被 graceful 取消。</td></tr>
+          <tr><td><span class="pill p1">P1</span></td><td>资源回收</td><td>session TTL；node_modules / 临时帧目录定期清理；磁盘水位告警。</td></tr>
+          <tr><td><span class="pill p1">P1</span></td><td>可观测</td><td>结构化日志 + Trace + Metrics 三件套；关键指标：每 step 耗时、失败率、token / 字符消耗。</td></tr>
+          <tr><td><span class="pill p1">P1</span></td><td>配额 &amp; 计费</td><td>租户级别每日生成数、累计输出时长上限；超额 4xx；记录每次外部调用用量。</td></tr>
+          <tr><td><span class="pill p1">P1</span></td><td>渲染性能</td><td>同 page 内按帧号跳转；并行渲染 scenes；冷启动 npm install 时间 &lt; 30s。</td></tr>
+          <tr><td><span class="pill p2">P2</span></td><td>模板化</td><td>横屏/竖屏；配色 / 字体 / 片头片尾资源可配置；至少 3 套品牌模板。</td></tr>
+          <tr><td><span class="pill p2">P2</span></td><td>国际化</td><td>英文 prompt、英文 TTS、Web UI 多语言。</td></tr>
+          <tr><td><span class="pill p2">P2</span></td><td>测试</td><td>核心 services 单测覆盖 ≥ 60%；至少一个金标准 e2e 视觉回归基线。</td></tr>
+          <tr><td><span class="pill p2">P2</span></td><td>文档</td><td>OpenAPI 自动文档 + 用户 onboarding 文档 + API quickstart 示例。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div>
+    <strong>custom_sub_v2</strong> · Capability &amp; productization report ·
+    生成于 <span class="mono">2026-05-12</span>
+  </div>
+  <div class="footer-meta">
+    <span class="meta-chip">repository · onefusion-demo/custom_sub_v2</span>
+    <span class="meta-chip">design · Mintlify-inspired</span>
+    <span class="meta-chip">format · single-file HTML</span>
+  </div>
+</footer>
+
+</body>
+</html>
